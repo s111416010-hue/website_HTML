@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在成為自己想成為的路上 | 苡嫙的生活與旅途誌</title>
+  <style>
+    /* --- 清晨暖陽 / 奶油紙張色系變數 --- */
+    :root {
+      --bg-paper: #F7F2E9;        /* 泛黃筆記紙底色 */
+      --bg-letter: #FBF8F3;       /* 暖杏色信紙內頁 */
+      --bg-note: #EFE7DA;         /* 淺奶茶便條紙底色 */
+      --text-ink: #3E362E;        /* 深焙咖啡主文字 */
+      --text-muted: #786D63;      /* 柔和茶褐次要文字 */
+      --accent-tea: #A67C52;      /* 淺焙茶色強調色 */
+      --accent-warm: #C89B6E;     /* 暖陽杏棕點綴 */
+      --line-soft: #E2D8C9;       /* 細緻紙張分隔線 */
+      --max-content: 1280px;      /* 寬螢幕舒適閱讀最大寬度 */
+
+      /* 響應式圖片尺寸變數 */
+      --img-author-max-w: 340px;
+      --img-author-h: 440px;
+      --img-travel-h: 420px;
+      --img-polaroid-h: 300px;
+      --img-recap-max-w: 280px;
+      --img-recap-h: 460px;
+      --img-work-h: 280px;
+      --img-sunset-h: 460px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+      line-height: 1.9;
+      letter-spacing: 0.3px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif-text {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    }
+
+    section[id],
+    header[id] {
+      scroll-margin-top: 84px;
+    }
+
+    a.inline-link {
+      color: var(--accent-tea);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-tea);
+      transition: opacity 0.2s ease;
+    }
+
+    a.inline-link:hover {
+      opacity: 0.72;
+    }
+
+    /* --- 1. 頂部橫向導覽列 --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(247, 242, 233, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-soft);
+      box-shadow: 0 4px 20px rgba(62, 54, 46, 0.05);
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-family: "Noto Serif TC", "Songti TC", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent-tea);
+      border-bottom-color: var(--accent-tea);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-ink);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    /* --- 全寬交替區塊容器 --- */
+    .full-band {
+      width: 100%;
+      padding: 80px 6vw;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+
+    .full-band.bg-letter {
+      background-color: var(--bg-letter);
+    }
+
+    .full-band.bg-paper {
+      background-color: var(--bg-paper);
+    }
+
+    .band-inner {
+      max-width: var(--max-content);
+      margin: 0 auto;
+    }
+
+    .chapter-header {
+      margin-bottom: 48px;
+    }
+
+    .chapter-num {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      color: var(--accent-tea);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .chapter-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* --- 圖片外框 --- */
+    .hover-photo {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: var(--bg-note);
+      transition: height 0.3s ease, aspect-ratio 0.3s ease;
+    }
+
+    .hover-photo img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .hover-photo:hover img {
+      transform: scale(1.05);
+    }
+
+    /* --- 2. 自我介紹區：大頭照一直保持在文字旁邊 --- */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(120px, var(--img-author-max-w)) 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .author-polaroid {
+      width: 100%;
+      max-width: var(--img-author-max-w);
+      background-color: #FFFFFF;
+      padding: 14px 14px 28px;
+      border: 1px solid var(--line-soft);
+      box-shadow: 0 10px 28px rgba(62, 54, 46, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, max-width 0.3s ease;
+    }
+
+    .author-polaroid:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .author-polaroid .hover-photo {
+      height: var(--img-author-h);
+      aspect-ratio: 3 / 4;
+      border-radius: 2px;
+    }
+
+    .author-polaroid .hover-photo img {
+      object-position: center top;
+    }
+
+    .photo-caption-handwriting {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      font-family: "Noto Serif TC", "Songti TC", serif;
+    }
+
+    .letter-date {
+      font-size: 0.84rem;
+      color: var(--accent-tea);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .intro-text h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-bottom: 10px;
+      line-height: 1.3;
+      color: var(--text-ink);
+    }
+
+    .intro-text h2 {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      margin-bottom: 16px;
+      color: var(--accent-tea);
+    }
+
+    .intro-text p {
+      font-size: 1rem;
+      color: #4E443B;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .keyword-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .keyword-strip span {
+      font-size: 0.84rem;
+      color: var(--accent-tea);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .quote-whisper {
+      margin-top: 40px;
+      padding: 20px 26px;
+      border-left: 3px solid var(--accent-warm);
+      background-color: var(--bg-paper);
+      font-family: "Noto Serif TC", "Songti TC", serif;
+      color: #5C5046;
+      font-size: 1rem;
+    }
+
+    .letter-signature {
+      text-align: right;
+      font-family: "Noto Serif TC", "Songti TC", serif;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    /* --- 3. 走過的地方 --- */
+    .footprint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 14px 18px;
+      background-color: var(--bg-letter);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+    }
+
+    .footprint-label {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: var(--accent-tea);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .footprint-bar span:not(.footprint-label) {
+      font-size: 0.84rem;
+      color: var(--text-ink);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      padding: 3px 12px;
+      border-radius: 4px;
+    }
+
+    .travel-story {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+
+    .travel-story:last-child {
+      margin-bottom: 0;
+    }
+
+    .travel-story.reverse .travel-photo-wrap {
+      order: 2;
+    }
+
+    .travel-story.reverse .travel-text-wrap {
+      order: 1;
+    }
+
+    .travel-photo-wrap .hover-photo {
+      height: var(--img-travel-h);
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 10px 28px rgba(62, 54, 46, 0.08);
+    }
+
+    .entry-stamp {
+      display: inline-block;
+      font-size: 0.84rem;
+      color: var(--accent-tea);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .travel-text-wrap h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      color: var(--text-ink);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .travel-text-wrap p {
+      font-size: 0.98rem;
+      color: #4E443B;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    /* --- 4. 喜歡的事物 --- */
+    .dual-polaroid-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 56px;
+    }
+
+    .joy-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .polaroid-item {
+      background-color: #FFFFFF;
+      padding: 14px 14px 24px;
+      border: 1px solid var(--line-soft);
+      box-shadow: 0 8px 24px rgba(62, 54, 46, 0.05);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-item.tilt-left {
+      transform: rotate(-1deg);
+    }
+
+    .polaroid-item.tilt-right {
+      transform: rotate(1deg);
+    }
+
+    .polaroid-item:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .polaroid-item .hover-photo {
+      height: var(--img-polaroid-h);
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+    }
+
+    .joy-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .joy-card p {
+      font-size: 0.96rem;
+      color: #4E443B;
+      text-align: justify;
+    }
+
+    /* 音樂 Recap：文字與歌單在左、圖片在右 */
+    .music-recap-layout {
+      display: grid;
+      grid-template-columns: 1fr minmax(140px, var(--img-recap-max-w));
+      gap: 44px;
+      align-items: center;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 36px;
+    }
+
+    .playlist-card {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .recap-screenshot-frame {
+      grid-column: 2;
+      width: 100%;
+      max-width: var(--img-recap-max-w);
+      justify-self: end;
+      background-color: #FFFFFF;
+      padding: 12px 12px 22px;
+      border: 1px solid var(--line-soft);
+      box-shadow: 0 6px 18px rgba(62, 54, 46, 0.06);
+      transition: max-width 0.3s ease, padding 0.3s ease;
+    }
+
+    .recap-screenshot-frame .hover-photo {
+      height: var(--img-recap-h);
+      aspect-ratio: 9 / 16;
+      border-radius: 2px;
+    }
+
+    .vinyl-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--accent-tea);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .playlist-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .playlist-intro {
+      font-size: 0.96rem;
+      color: #574D43;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .track-list {
+      list-style: none;
+      border-top: 1px dashed var(--line-soft);
+    }
+
+    .track-list li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 4px;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+
+    .track-num {
+      font-family: "Noto Serif TC", "Songti TC", serif;
+      font-size: 1rem;
+      color: var(--accent-tea);
+      font-weight: 700;
+      width: 28px;
+    }
+
+    .track-info strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+    }
+
+    .track-info span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* --- 5. 本學期作品展示（0922 / 0929 / 1006 / 聲歷奇境） --- */
+    .hw-card {
+      background-color: var(--bg-letter);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .hw-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .hw-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+
+    .hw-meta h3 {
+      font-size: 1.32rem;
+      color: var(--text-ink);
+    }
+
+    .hw-badge {
+      font-size: 0.78rem;
+      color: var(--accent-tea);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      padding: 3px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .hw-desc {
+      font-size: 0.96rem;
+      color: #574D43;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .hw-dual-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hw-single-img {
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hw-img-box .hover-photo {
+      height: var(--img-work-h);
+      aspect-ratio: 16 / 10;
+    }
+
+    .hw-img-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .hw-info-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: #574D43;
+    }
+
+    .hw-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hw-btn {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: var(--text-ink);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-soft);
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .hw-btn:hover {
+      background-color: var(--accent-tea);
+      color: #FFFFFF;
+      border-color: var(--accent-tea);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* --- 6. 相機與創作 --- */
+    .sunset-photo-wrap {
+      margin-bottom: 28px;
+    }
+
+    .sunset-photo-wrap .hover-photo {
+      height: var(--img-sunset-h);
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 10px 28px rgba(62, 54, 46, 0.08);
+    }
+
+    .gear-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .gear-note-box {
+      border: 1px solid var(--line-soft);
+      background-color: var(--bg-paper);
+      padding: 24px;
+      border-radius: 6px;
+    }
+
+    .gear-note-box h4 {
+      font-size: 1.05rem;
+      color: var(--accent-tea);
+      margin-bottom: 10px;
+    }
+
+    .gear-note-box p {
+      font-size: 0.92rem;
+      color: #574D43;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    /* --- 7. 最下方創作心得區 --- */
+    .reflection-box {
+      background-color: var(--bg-note);
+      border-left: 4px solid var(--accent-tea);
+      border-radius: 6px;
+      padding: 28px 32px;
+    }
+
+    .reflection-box p {
+      font-size: 0.98rem;
+      color: #4E443B;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .reflection-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* --- 頁尾 --- */
+    .letter-ending {
+      background-color: var(--bg-paper);
+      padding: 36px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .back-top-link {
+      text-decoration: none;
+      color: var(--accent-tea);
+      border: 1px solid var(--line-soft);
+      background-color: var(--bg-letter);
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .back-top-link:hover {
+      background-color: var(--accent-tea);
+      color: #FFFFFF;
+    }
+
+    /* --- 響應式設計 (RWD) --- */
+    @media (max-width: 1024px) {
+      :root {
+        --img-author-max-w: 240px;
+        --img-author-h: 310px;
+        --img-travel-h: 340px;
+        --img-polaroid-h: 250px;
+        --img-recap-max-w: 220px;
+        --img-recap-h: 350px;
+        --img-work-h: 230px;
+        --img-sunset-h: 360px;
+      }
+
+      .intro-grid {
+        grid-template-columns: minmax(180px, var(--img-author-max-w)) 1fr;
+        gap: 32px;
+      }
+
+      .travel-story {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .travel-story .travel-photo-wrap,
+      .travel-story.reverse .travel-photo-wrap {
+        order: 1;
+      }
+
+      .travel-story .travel-text-wrap,
+      .travel-story.reverse .travel-text-wrap {
+        order: 2;
+      }
+
+      .music-recap-layout {
+        grid-template-columns: 1fr minmax(150px, var(--img-recap-max-w));
+        gap: 28px;
+        padding: 28px;
+      }
+
+      .author-polaroid,
+      .polaroid-item.tilt-left,
+      .polaroid-item.tilt-right {
+        transform: none;
+      }
+
+      .gear-list-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --img-author-max-w: 130px;
+        --img-author-h: 175px;
+        --img-travel-h: 220px;
+        --img-polaroid-h: 220px;
+        --img-recap-max-w: 120px;
+        --img-recap-h: 210px;
+        --img-work-h: 200px;
+        --img-sunset-h: 220px;
+      }
+
+      .navbar {
+        padding: 14px 20px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(247, 242, 233, 0.98);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--line-soft);
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu a {
+        padding: 14px 24px;
+        border-bottom: 1px dashed var(--line-soft);
+      }
+
+      .full-band {
+        padding: 64px 20px;
+      }
+
+      .intro-grid {
+        grid-template-columns: minmax(110px, var(--img-author-max-w)) 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .author-polaroid {
+        padding: 8px 8px 14px;
+      }
+
+      .author-polaroid .photo-caption-handwriting {
+        font-size: 0.72rem;
+        margin-top: 6px;
+      }
+
+      .intro-text p {
+        font-size: 0.92rem;
+        line-height: 1.75;
+      }
+
+      .music-recap-layout {
+        grid-template-columns: 1fr minmax(100px, var(--img-recap-max-w));
+        gap: 16px;
+        padding: 18px 14px;
+        align-items: start;
+      }
+
+      .playlist-card h3 {
+        font-size: 1.15rem;
+      }
+
+      .playlist-intro,
+      .track-info span {
+        font-size: 0.82rem;
+      }
+
+      .recap-screenshot-frame {
+        padding: 8px 8px 14px;
+      }
+
+      .recap-screenshot-frame .photo-caption-handwriting {
+        font-size: 0.7rem;
+      }
+
+      .recap-screenshot-frame .hover-photo img {
+        object-position: center top;
+      }
+
+      .dual-polaroid-row,
+      .hw-dual-imgs,
+      .hw-info-list,
+      .gear-list-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hw-card,
+      .reflection-box {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部橫向導覽列 -->
+  <header class="navbar" id="navbar">
+    <a href="#intro" class="brand-link">苡嫙的隨筆集</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#intro">自我介紹</a>
+      <a href="#places">走過的地方</a>
+      <a href="#favorites">喜歡的事物</a>
+      <a href="#works">本學期作品</a>
+      <a href="#craft">相機與日常</a>
+      <a href="#reflection">創作心得</a>
+    </nav>
+  </header>
+
+  <!-- 2. 自我介紹 -->
+  <section id="intro" class="full-band bg-letter">
+    <div class="band-inner">
+      <div class="intro-grid">
+        <div class="author-polaroid">
+          <div class="hover-photo">
+            <img src="assets/images/5.jpg" alt="李苡嫙">
+          </div>
+          <p class="photo-caption-handwriting">迷霧終會散去 • 2026</p>
+        </div>
+
+        <div class="intro-text">
+          <p class="letter-date">TO: 未來的自己，以及偶然停留在這裡的朋友</p>
+          <h1>在成為自己想成為的路上</h1>
+          <h2>嗨，我是李苡嫙</h2>
+          <p>
+            歡迎翻開這本還在慢慢寫下去的線上筆記。目前就讀於國立臺北教育大學資訊科學系，平日裡在邏輯與程式碼之間尋找秩序；一旦合上電腦，就喜歡背著相機去追夕陽、拍下和朋友笑鬧的 Vlog，或是回家看看黃金鼠「餅餅」治癒我疲憊的時刻。
+          </p>
+          <p>
+            以前的我很容易焦慮，但上大學後學會了獨立，也學會適當地放下許多執著。我很喜歡一句話：「眼睛是最好的取景器，記憶是最爛的記憶卡。」所以我開始嘗試把生活記錄下來——在陌生環境裡旅行找自己、沉溺在音樂旋律中與世界片刻隔離，為自己存下一顆顆獨屬於我的「金色記憶球」。
+          </p>
+          <p>
+            我無法選擇自己的出生，所以更想親手撰寫屬於我的人生。過去或許有過後悔的時刻，但那些都成了成長的養分；現在的我對未來也許還有點迷茫，但我能感覺到自己正在往前走，畢竟，迷霧終會散去的。
+          </p>
+          <div class="keyword-strip">
+            <span>#收集金色記憶球</span>
+            <span>#迷霧終會散去</span>
+            <span>#音樂與片刻隔離</span>
+            <span>#底片與Insta360紀錄</span>
+            <span>#餅餅的治癒日常</span>
+            <span>#國北教資科系</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-whisper">
+        「眼睛是最好的取景器，記憶是最爛的記憶卡。希望幾年後的自己回頭看這些金色記憶球時，依然能想起當時的微風與勇氣。」
+      </div>
+      <p class="letter-signature">—— 寫給正在成長的自己，苡嫙</p>
+    </div>
+  </section>
+
+  <!-- 3. 章節一：走過的地方 -->
+  <section id="places" class="full-band bg-paper">
+    <div class="band-inner">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 01 • TRAVEL NOTES</span>
+        <h2>走過的地方</h2>
+        <p class="chapter-lead">每一次出發，都是為了在陌生的街道與風景裡，重新認識一次自己。</p>
+
+        <div class="footprint-bar">
+          <span class="footprint-label">MY FOOTPRINTS：</span>
+          <span>瑞士</span>
+          <span>加拿大</span>
+          <span>英國</span>
+          <span>奧地利</span>
+          <span>捷克</span>
+          <span>日本</span>
+          <span>韓國</span>
+          <span>新加坡</span>
+          <span>香港</span>
+          <span>菲律賓</span>
+          <span>峇里島</span>
+        </div>
+      </div>
+
+      <!-- 瑞士 -->
+      <article class="travel-story">
+        <div class="travel-photo-wrap">
+          <div class="hover-photo">
+            <img src="assets/images/6.jpg" alt="瑞士風景與夕陽">
+          </div>
+        </div>
+        <div class="travel-text-wrap">
+          <span class="entry-stamp">📍 瑞士 • 馬特洪峰與湖畔</span>
+          <h3>在雪山與湖畔夕陽之間，學會讓時間慢下來</h3>
+          <p>
+            在瑞士的日子，幾乎整天都被壯麗得像畫一樣的風景包圍。坐在火車上看著窗外連綿的雪山與無邊際的草地，尤其是仰望馬特洪峰的那一刻，心裡除了震撼，更多的是感受到自己的渺小——那些平常糾結的小事，在這樣的自然尺度面前似乎都變得微不足道。
+          </p>
+          <p>
+            最讓我印象深刻的，是在湖邊看夕陽的那個傍晚。那時候的我心情其實不太好，一個人靜靜待在湖畔看著晚霞染紅水面，卻意外有兩位外國人走過來溫暖地向我搭話。我鼓起勇氣用英文和他們聊了起來，最後還一起在夕陽下拍了合照留念。
+          </p>
+        </div>
+      </article>
+
+      <!-- 加拿大 -->
+      <article class="travel-story reverse">
+        <div class="travel-photo-wrap">
+          <div class="hover-photo">
+            <img src="assets/images/28.jpg" alt="加拿大夏令營與露營">
+          </div>
+        </div>
+        <div class="travel-text-wrap">
+          <span class="entry-stamp">📍 加拿大 • 夏令營記憶</span>
+          <h3>跳進全英文的一個月：夏令營與一週野外露營</h3>
+          <p>
+            如果說瑞士是安靜被風景治癒，那加拿大對我而言就是一場徹底跳出舒適圈的冒險。我在那裡待了整整一個月參加夏令營，身邊幾乎全是外國人，從早到晚都必須用英文溝通，也體驗了許多在台灣從未嘗試過的當地活動。
+          </p>
+          <p>
+            其中最讓我印象深刻的，是整整一個禮拜的露營生活。沒有平常習慣的便利與依賴，在更貼近原始自然的環境裡和大家一起生活、解決大小事。那一個月讓我慢慢找回自己面對世界的底氣。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. 章節二：喜歡的事物 -->
+  <section id="favorites" class="full-band bg-letter">
+    <div class="band-inner">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 02 • LITTLE JOYS</span>
+        <h2>喜歡的事物</h2>
+        <p class="chapter-lead">生活裡那些微小卻確實的快樂，總能接住忙碌與迷茫時的疲憊。</p>
+      </div>
+
+      <div class="dual-polaroid-row">
+        <div class="joy-card">
+          <div class="polaroid-item tilt-left">
+            <div class="hover-photo">
+              <img src="assets/images/29.jpg" alt="我的盲盒收藏牆">
+            </div>
+            <p class="photo-caption-handwriting">手氣不一定最好，但拆盒最快樂</p>
+          </div>
+          <div>
+            <h3>書桌上的小宇宙：拆盲盒那一秒的心跳</h3>
+            <p>
+              看著洞洞板和層架上的公仔一隻隻變多，總覺得書桌前有了一座屬於自己的小展覽。對我來說，抽盲盒抽的不只是公仔本身，更是一種幫平凡日子充電的小儀式。
+            </p>
+          </div>
+        </div>
+
+        <div class="joy-card">
+          <div class="polaroid-item tilt-right">
+            <div class="hover-photo">
+              <img src="assets/images/31.jpg" alt="黃金鼠餅餅">
+            </div>
+            <p class="photo-caption-handwriting">18 歲最棒的禮物：超大顆奇異果餅餅</p>
+          </div>
+          <div>
+            <h3>一顆超大顆的奇異果：餅餅的睡覺日常</h3>
+            <p>
+              「李餅餅」特別懶，光看著牠縮成一團熟睡就治癒了我無數個焦慮時刻。我還幫牠開了專屬 IG 帳號 → <a href="https://www.instagram.com/bingbing.811?lqvp=em5uZHNlczN2ZDhr&utm_source=qr" target="_blank" rel="noopener" class="inline-link">@bingbing.811</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音樂 Recap：文字與歌單在左、圖片在右 -->
+      <div class="music-recap-layout">
+        <div class="playlist-card">
+          <span class="vinyl-badge">♪ 2026 RECAP • 慵懶專一派</span>
+          <h3>柔和音樂，專情反覆聽</h3>
+          <p class="playlist-intro">
+            今年在 YouTube Music 累積了 133,424 分鐘的聆聽時間。無論是《La La Land》、《Hamilton》還是《The Greatest Showman》，總能讓我在戴上耳機時與世界片刻隔離；而今年榜首藝人 JVKE 的歌，更是帶給我滿滿的力量。
+          </p>
+          <ul class="track-list">
+            <li>
+              <span class="track-num">01</span>
+              <div class="track-info">
+                <strong>her</strong>
+                <span>JVKE • 2026 年度最愛藝人 &amp; 常聽歌曲 No.1</span>
+              </div>
+            </li>
+            <li>
+              <span class="track-num">02</span>
+              <div class="track-info">
+                <strong>Someone In The Crowd</strong>
+                <span>《La La Land》原聲帶 • 充滿生命力的音樂劇旋律</span>
+              </div>
+            </li>
+            <li>
+              <span class="track-num">03</span>
+              <div class="track-info">
+                <strong>失眠 / My Love Mine All Mine / 半句再見</strong>
+                <span>深夜專情反覆聽的溫柔歌單（還有 Hugh Jackman &amp; 孫燕姿）</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="recap-screenshot-frame">
+          <div class="hover-photo">
+            <img src="assets/images/32.jpg" alt="2026 YouTube Music Recap">
+          </div>
+          <p class="photo-caption-handwriting">133,424 分鐘 • 連聽 182 天</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 本學期多媒體作品展示（0922 / 0929 / 1006 / 聲歷奇境） -->
+  <section id="works" class="full-band bg-paper">
+    <div class="band-inner">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 03 • MULTIMEDIA WORKS</span>
+        <h2>本學期作品展示</h2>
+        <p class="chapter-lead">整理這學期多媒體概論的視覺設計、產品企劃、音樂創作與微電影企劃。</p>
+      </div>
+
+      <!-- 作品 1：0922 礁島 -->
+      <article class="hw-card">
+        <div class="hw-meta">
+          <h3>作品一｜礁島概念設計（寫實／插畫雙風格）</h3>
+          <span class="hw-badge">0922 作業 • 1.pdf</span>
+        </div>
+        <p class="hw-desc">
+          想像一座遠離城市、可以放慢生活步調的礁島：第一張《隱居在海上的礁島》採真實攝影風格呈現清澈海水、森林與小船；第二張《藏在森林裡的海景小屋》則以日系手繪插畫描繪巨樹上的樹屋、吊橋與面向大海的咖啡廳。
+        </p>
+        <div class="hw-dual-imgs">
+          <div class="hw-img-box">
+            <div class="hover-photo">
+              <img src="assets/hw/1_1.jpg" alt="隱居在海上的礁島（寫實風格）">
+            </div>
+            <p class="hw-img-caption">圖像 1：寫實風格｜隱居在海上的礁島（1_1.jpg）</p>
+          </div>
+          <div class="hw-img-box">
+            <div class="hover-photo">
+              <img src="assets/hw/1_2.jpg" alt="藏在森林裡的海景小屋（插畫風格）">
+            </div>
+            <p class="hw-img-caption">圖像 2：插畫風格｜藏在森林裡的海景小屋（1_2.jpg）</p>
+          </div>
+        </div>
+        <div class="hw-links">
+          <a href="assets/hw/1.pdf" target="_blank" rel="noopener" class="hw-btn">開啟 1.pdf 檢視完整內容 ↗</a>
+        </div>
+      </article>
+
+      <!-- 作品 2：0929 懶人充電收納盒 -->
+      <article class="hw-card">
+        <div class="hw-meta">
+          <h3>作品二｜懶人充電收納盒（產品概念與 30 秒廣告企劃）</h3>
+          <span class="hw-badge">0929 作業 • 2.pdf</span>
+        </div>
+        <p class="hw-desc">
+          「桌面亂得像戰場？丟進去，世界就乾淨了。」針對學生與上班族設計收納＋充電二合一的桌面收納盒，內容包含產品攝影 Prompt、30 秒廣告腳本與 FB/IG 貼文文案，並在反思中規劃後續可加強背景簡化與前後對比視覺。
+        </p>
+        <div class="hw-single-img">
+          <div class="hw-img-box">
+            <div class="hover-photo">
+              <img src="assets/hw/2_1.jpg" alt="懶人充電收納盒概念圖">
+            </div>
+            <p class="hw-img-caption">產品概念圖：懶人充電收納盒（2_1.jpg）</p>
+          </div>
+        </div>
+        <div class="hw-links">
+          <a href="assets/hw/2.pdf" target="_blank" rel="noopener" class="hw-btn">開啟 2.pdf 檢視完整內容 ↗</a>
+        </div>
+      </article>
+
+      <!-- 作品 3：1006 音樂檔 -->
+      <article class="hw-card">
+        <div class="hw-meta">
+          <h3>作品三｜原創音樂作品（音訊創作）</h3>
+          <span class="hw-badge">1006 作業 • 1.mp3</span>
+        </div>
+        <p class="hw-desc">
+          本學期的音訊創作作品，可直接透過下方播放器試聽本機音檔（<code>assets/hw/1.mp3</code>），也可前往 Suno 頁面聆聽。
+        </p>
+        <audio controls preload="metadata">
+          <source src="assets/hw/1.mp3" type="audio/mpeg">
+          你的瀏覽器不支援音訊播放。
+        </audio>
+        <div class="hw-links">
+          <a href="https://suno.com/song/ddb97a14-7156-47d3-9c1b-cfc02a4af082?sh=hFN6HdIFJj4l1qDf" target="_blank" rel="noopener" class="hw-btn">前往 Suno 頁面試聽 ↗</a>
+          <a href="assets/hw/1.mp3" download class="hw-btn">下載 1.mp3 ↓</a>
+        </div>
+      </article>
+
+      <!-- 作品 4：微電影宣傳《聲歷奇境》 -->
+      <article class="hw-card">
+        <div class="hw-meta">
+          <h3>作品四｜《聲歷奇境》微電影宣傳企劃</h3>
+          <span class="hw-badge">第五組 • 3.pdf</span>
+        </div>
+        <p class="hw-desc">
+          以懸疑微電影包裝耳機環繞音效與降噪特色：前半段以第一人稱與第三人稱視角切換，營造教室與長廊的沉浸夢境；結尾結合 Google Flow AI 生成畫面與明亮對比收尾[cite: 17, 18, 20, 31, 32]。
+        </p>
+        <ul class="hw-info-list">
+          <li><strong>組員：</strong>許方音、李苡嫙、王瑩、許沛甄</li>
+          <li><strong>片長與地點：</strong>1 分 13 秒｜明德樓</li>
+          <li><strong>拍攝設備：</strong>Insta360 Luna Ultra（4K / 120fps）</li>
+          <li><strong>分工重點：</strong>劇本、攝影、AI 生成與後製剪輯[cite: 15, 17, 22, 34]</li>
+        </ul>
+        <div class="hw-links">
+          <a href="https://youtu.be/6alK_H-uMj8?si=ha9rQntohg_x35Bs" target="_blank" rel="noopener" class="hw-btn">觀看《聲歷奇境》YouTube 影片 ↗</a>
+          <a href="assets/hw/3.pdf" target="_blank" rel="noopener" class="hw-btn">開啟 3.pdf 企劃簡報 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. 相機與影像日常 -->
+  <section id="craft" class="full-band bg-letter">
+    <div class="band-inner">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 04 • CAMERAS &amp; VLOG</span>
+        <h2>鏡頭裡的日常</h2>
+        <p class="chapter-lead">追夕陽、拍底片、剪一支生活 Vlog，把普通的一天留成金色記憶球。</p>
+      </div>
+
+      <div class="sunset-photo-wrap">
+        <div class="hover-photo">
+          <img src="assets/images/35.jpg" alt="夕陽與相機紀錄">
+        </div>
+        <p class="hw-img-caption">▲ 每次遇見夕陽，總忍不住舉起相機把那幾分鐘的溫柔存進記憶卡</p>
+      </div>
+
+      <div class="gear-list-grid">
+        <div class="gear-note-box">
+          <h4>01 / Insta360 隨身影像家族</h4>
+          <p>
+            最近入手的 <strong>Insta360 Luna Ultra</strong> 成了近期最愛用的新歡；在這之前，陪我跑遍最多地方的主力是 <strong>Ace Pro 2</strong>，再加上 X5 與 GO 3S，隨時切換視角捕捉日常。
+          </p>
+        </div>
+        <div class="gear-note-box">
+          <h4>02 / 一次性底片與拍立得</h4>
+          <p>
+            特別著迷於底片獨有的復古色調，還有送洗後等待照片洗出來那一刻的驚喜感——和抽盲盒一樣，永遠不知道下一張會帶來什麼感動。
+          </p>
+        </div>
+        <div class="gear-note-box">
+          <h4>03 / 生活隨拍 IG 座標</h4>
+          <p>
+            平常追夕陽、開箱盲盒或和朋友出去玩的片段，都會剪成 Vlog 慢慢放進生活紀錄帳號 <a href="https://www.instagram.com/plain.frame?jplx=a2tjcWRzdGRheWw1&utm_source=qr" target="_blank" rel="noopener" class="inline-link">@plain.frame</a>，收藏這些金色記憶球。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 最下方作業創作心得 -->
+  <section id="reflection" class="full-band bg-paper">
+    <div class="band-inner">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 05 • CREATION NOTES</span>
+        <h2>創作心得</h2>
+        <p class="chapter-lead">從手寫規劃稿到寫出全寬響應式個人網站，這學期最真實的收穫。</p>
+      </div>
+
+      <div class="reflection-box">
+        <p>
+          做這份個人網站最大的挑戰，是把原本像窄版信紙的頁面改造成全寬、響應式的版面，還要兼顧不同區塊的閱讀節奏——像是讓大頭照一直留在文字旁、旅行照在窄螢幕時改到文字上方，以及音樂 Recap 維持左右比例並跟著縮放。
+        </p>
+        <p>
+          過程中也順便把這學期多媒體概論的作業（礁島雙風格、懶人充電收納盒、Suno 音樂與《聲歷奇境》）整理進同一個地方，並對照課堂學到的 HTML/CSS 結構與檔案路徑管理；比起追求華麗特效，能把自己的文字、照片與作品安放得舒服，才是最有成就感的事。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="letter-ending">
+    <span>© 2026 李苡嫙 • 在成為自己想成為的路上</span>
+    <a href="#intro" class="back-top-link">↑ 回到開頭</a>
+  </footer>
+
+  <!-- 互動腳本：手機選單 -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
